@@ -1,0 +1,30 @@
+<table class="table">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Sale Price</th>
+        <th>Normal Price</th>
+        <th>Savings</th>
+        <th>Metacritic Score</th>
+        <th>Steam Rating Text</th>
+        <th>Steam Rating Count</th>
+        <th>Steam AppID</th>
+        <th>Thumbnail</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for item in deals %}
+        <tr>
+            <td>{{ item.title }}</td>
+            <td>{{ item.salePrice }}</td>
+            <td>{{ item.normalPrice }}</td>
+            <td>{{ item.savings }}%</td>
+            <td>{{ item.metacriticScore }}</td>
+            <td>{{ item.steamRatingText }} </td>
+            <td>{{ item.steamRatingCount }}</td>
+            <td><a href="{{ 'https://store.steampowered.com/app/' ~ item.steamAppID }}" target="_blank">View on Steam</a></td>
+            <td><img src="{{ item.thumb }}" alt="{{ item.title }}" style="max-width: 100px;"></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>

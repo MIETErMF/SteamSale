@@ -1,0 +1,23 @@
+networks:
+  knyzhnyk-network:
+    name: knyzhnyk-network
+    external: true
+
+services:
+  php:
+    container_name: knyzhnyk-php
+    env_file:
+      - .env
+    networks:
+      - knyzhnyk-network
+    restart: unless-stopped
+
+  caddy:
+    container_name: knyzhnyk-caddy
+    depends_on:
+      - php
+    ports:
+      - "8950:80"
+    networks:
+      - knyzhnyk-network
+    restart: unless-stopped

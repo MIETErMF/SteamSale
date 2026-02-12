@@ -1,0 +1,21 @@
+networks:
+  knyzhnyk-network:
+    name: knyzhnyk-network
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: knyzhnyk-mysql
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: knyzhnyk
+      MYSQL_USER: knyzhnyk
+      MYSQL_PASSWORD: knyzhnyk
+    volumes:
+      - /opt/docker/knyzhnyk/mysql:/var/lib/mysql:delegated
+    networks:
+      - knyzhnyk-network
+    ports:
+      - "8952:3306"
+    restart: unless-stopped
